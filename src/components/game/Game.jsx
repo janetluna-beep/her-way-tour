@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react";
-import { STEPS, MAX_STEP_SCORE, MAX_QUIZ_SCORE } from "../../data/content";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { STEPS, MAX_STEP_SCORE } from "../../data/content";
 import ProgressBar from "./ProgressBar";
 import FunFactCard from "./FunFactCard";
 import Confetti from "../Confetti";
@@ -8,8 +8,9 @@ import HeatStep from "./steps/HeatStep";
 import CurdleStep from "./steps/CurdleStep";
 import CutStep from "./steps/CutStep";
 import WrapStep from "./steps/WrapStep";
-import Quiz from "../Quiz";
 import Certificate from "../Certificate";
+import plate from "../../assets/img/kesong-plate.jpg";
+import wrapped from "../../assets/img/kesong-wrapped.jpg";
 
 const STEP_COMPONENTS = {
   milk: MilkStep,
@@ -19,16 +20,28 @@ const STEP_COMPONENTS = {
   wrap: WrapStep,
 };
 
-// phases: intro → playing → fact → results → quiz → certificate
+const FACT_IMAGES = { cut: plate, wrap: wrapped };
+const MAX_TOTAL = STEPS.length * MAX_STEP_SCORE;
+
+// phases: intro → playing ⇄ fact → certificate
 export default function Game() {
   const [phase, setPhase] = useState("intro");
   const [stepIndex, setStepIndex] = useState(0);
   const [scores, setScores] = useState([]);
-  const [quizScore, setQuizScore] = useState(0);
+  const cardRef = useRef(null);
+  const isFirstRender = useRef(true);
 
-  const gameScore = useMemo(() => scores.reduce((a, b) => a + b, 0), [scores]);
-  const totalScore = gameScore + quizScore;
-  const maxTotal = STEPS.length * MAX_STEP_SCORE + MAX_QUIZ_SCORE;
+  const totalScore = useMemo(() => scores.reduce((a, b) => a + b, 0), [scores]);
+  const stars = totalScore >= MAX_TOTAL * 0.8 ? 3 : totalScore >= MAX_TOTAL * 0.55 ? 2 : 1;
+
+  // keep the active step in view on small screens when the stage changes height
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    cardRef.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+  }, [phase, stepIndex]);
 
   const handleStepComplete = (score) => {
     setScores((prev) => [...prev, score]);
@@ -40,133 +53,104 @@ export default function Game() {
       setStepIndex((i) => i + 1);
       setPhase("playing");
     } else {
-      setPhase("results");
+      setPhase("certificate");
     }
-  };
-
-  const handleQuizComplete = (score) => {
-    setQuizScore(score);
-    setPhase("certificate");
   };
 
   const restart = () => {
     setPhase("intro");
     setStepIndex(0);
     setScores([]);
-    setQuizScore(0);
   };
 
-  const stars =
-    totalScore >= maxTotal * 0.8 ? 3 : totalScore >= maxTotal * 0.55 ? 2 : 1;
-
   const step = STEPS[stepIndex];
-  const StepComponent = step ? STEP_COMPONENTS[step.id] : null;
+  const StepComponent = STEP_COMPONENTS[step.id];
 
   return (
     <section className="game-shell" id="play" aria-labelledby="play-title">
       <div className="section">
         <h2 className="section-title" id="play-title">
-          🧀 Kesong Puti Master
+          Kesong Puti Master
         </h2>
         <p className="section-sub">
-          Learn how kesong puti is made by making it yourself — five playful
-          steps, fun facts along the way, and a certificate at the end.
+          Make kesong puti in five quick steps. Finish them all to earn your
+          certificate!
         </p>
 
-        <div className="card" style={{ maxWidth: "52rem", margin: "0 auto" }}>
+        <div className="card game-card" ref={cardRef}>
           {(phase === "playing" || phase === "fact") && (
-            <ProgressBar
-              steps={STEPS}
-              current={stepIndex}
-              done={phase === "fact" ? stepIndex + 1 : stepIndex}
-            />
-          )}
-
-          <div style={{ textAlign: "right", marginBottom: "0.5rem" }}>
-            {phase !== "intro" && (
+            <div className="game-top">
+              <ProgressBar
+                steps={STEPS}
+                current={stepIndex}
+                done={phase === "fact" ? stepIndex + 1 : stepIndex}
+              />
               <span className="score-chip" aria-live="polite">
-                ⭐ Score: {totalScore}
+                ⭐ {totalScore}
               </span>
-            )}
-          </div>
-
-          {phase === "intro" && (
-            <div className="game-stage">
-              <div style={{ fontSize: "4rem" }} aria-hidden="true">
-                🐃 → 🧀
-              </div>
-              <h3 className="stage-title script">From carabao to cheese!</h3>
-              <p className="stage-hint">
-                Milk a carabao, heat the milk just right, curdle it, cut the
-                curds, and wrap your cheese in banana leaves. Earn up to{" "}
-                {maxTotal} points!
-              </p>
-              <button className="btn alt" onClick={() => setPhase("playing")} autoFocus>
-                ▶ Start Cooking
-              </button>
-              <p className="kbd-hint">
-                Tip: everything is playable with a mouse, touch, or <kbd>Tab</kbd> + <kbd>Enter</kbd>.
-              </p>
             </div>
           )}
 
-          {phase === "playing" && StepComponent && (
+          {phase === "intro" && (
+            <div className="game-stage">
+              <img className="step-photo" src={wrapped} alt="Kesong puti wrapped in banana leaves" />
+              <h3 className="stage-title">From carabao to cheese!</h3>
+              <p className="stage-hint">
+                Milk the carabao, heat the milk just right, curdle it, cut the
+                curds, and wrap your cheese in banana leaves.
+              </p>
+              <button className="btn alt tap-btn" onClick={() => setPhase("playing")}>
+                ▶ Start
+              </button>
+            </div>
+          )}
+
+          {phase === "playing" && (
             <div className="game-stage">
               <span className="sticker">
                 Step {stepIndex + 1} of {STEPS.length}
               </span>
-              <h3 className="stage-title script">{step.title}</h3>
+              <h3 className="stage-title">{step.title}</h3>
               <p className="stage-hint">{step.hint}</p>
-              <StepComponent onComplete={handleStepComplete} />
+              <StepComponent key={step.id} onComplete={handleStepComplete} />
             </div>
           )}
 
           {phase === "fact" && (
             <div className="game-stage">
-              <FunFactCard fact={step.fact} score={scores[scores.length - 1]} />
-              <button className="btn" onClick={handleFactNext} autoFocus>
-                {stepIndex + 1 < STEPS.length ? "Next step →" : "See my cheese! →"}
+              <FunFactCard
+                fact={step.fact}
+                score={scores[scores.length - 1]}
+                image={FACT_IMAGES[step.id]}
+              />
+              <button className="btn tap-btn" onClick={handleFactNext}>
+                {stepIndex + 1 < STEPS.length ? "Next step →" : "Get my certificate 🏅"}
               </button>
             </div>
           )}
 
-          {phase === "results" && (
+          {phase === "certificate" && (
             <div className="game-stage">
               <Confetti />
-              <div style={{ fontSize: "4.5rem" }} aria-hidden="true">
-                🧀
-              </div>
-              <h3 className="stage-title script">Your kesong puti is ready!</h3>
-              <p className="result-stars" aria-label={`${stars} out of 3 stars so far`}>
+              <img className="step-photo" src={plate} alt="Sliced kesong puti on a plate" />
+              <h3 className="stage-title">Your kesong puti is ready!</h3>
+              <p
+                className="result-stars"
+                role="img"
+                aria-label={`${stars} out of 3 stars`}
+              >
                 {"★".repeat(stars)}
                 {"☆".repeat(3 - stars)}
               </p>
               <p className="stage-hint">
-                Cheesemaking score: <strong>{gameScore}</strong> / {STEPS.length * MAX_STEP_SCORE}.
-                Take the 5-question quiz to earn up to {MAX_QUIZ_SCORE} bonus points!
+                You scored <strong>{totalScore}</strong> out of {MAX_TOTAL}.
               </p>
-              <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", justifyContent: "center" }}>
-                <button className="btn alt" onClick={() => setPhase("quiz")} autoFocus>
-                  📝 Take the quiz
-                </button>
-                <button className="btn ghost" onClick={() => setPhase("certificate")}>
-                  Skip to certificate
-                </button>
-              </div>
-            </div>
-          )}
-
-          {phase === "quiz" && <Quiz onComplete={handleQuizComplete} />}
-
-          {phase === "certificate" && (
-            <div className="game-stage">
-              <Confetti />
-              <Certificate totalScore={totalScore} maxTotal={maxTotal} stars={stars} />
-              <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", justifyContent: "center" }}>
-                <button className="btn ghost" onClick={restart}>
+              <Certificate totalScore={totalScore} maxTotal={MAX_TOTAL} stars={stars} />
+              <div className="stack">
+                <button className="btn ghost block" onClick={restart}>
                   ↺ Play again
                 </button>
-                <a className="btn alt" href="#package">
+                <a className="btn sunset block" href="#package">
                   🎒 Do it for real — see the tour
                 </a>
               </div>

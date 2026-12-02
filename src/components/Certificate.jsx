@@ -1,122 +1,178 @@
 import { useEffect, useRef, useState } from "react";
+import logoUrl from "../assets/img/logo.png";
 
-const W = 1000;
-const H = 700;
+const W = 800;
+const H = 1080;
+const FONT_SCRIPT = '"Kaushan Script", cursive';
+const FONT_DISPLAY = '"Itim", sans-serif';
+const FONT_BODY = '"Mali", sans-serif';
 
-function drawCertificate(canvas, name, totalScore, maxTotal, stars) {
+function loadImage(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = src;
+  });
+}
+
+// shrink the font until the text fits the given width
+function fitText(ctx, text, family, startSize, maxWidth) {
+  let size = startSize;
+  do {
+    ctx.font = `${size}px ${family}`;
+    size -= 2;
+  } while (ctx.measureText(text).width > maxWidth && size > 20);
+}
+
+async function drawCertificate(canvas, name, totalScore, maxTotal, stars) {
+  const [logo] = await Promise.all([
+    loadImage(logoUrl),
+    document.fonts.load(`60px ${FONT_SCRIPT}`, "Kesong"),
+    document.fonts.load(`30px ${FONT_DISPLAY}`, "Certificate"),
+    document.fonts.load(`30px ${FONT_BODY}`, "certifies"),
+  ]);
+
   const ctx = canvas.getContext("2d");
+  ctx.clearRect(0, 0, W, H);
+  ctx.textAlign = "center";
 
-  // paper background
-  ctx.fillStyle = "#fff8e7";
+  ctx.fillStyle = "#fffdf5";
   ctx.fillRect(0, 0, W, H);
 
-  // dashed green frame
-  ctx.strokeStyle = "#2e7d32";
-  ctx.lineWidth = 6;
-  ctx.setLineDash([18, 12]);
-  ctx.strokeRect(28, 28, W - 56, H - 56);
+  ctx.fillStyle = "#8fd9b6";
+  ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = "#fffdf5";
+  ctx.fillRect(18, 18, W - 36, H - 36);
+
+  ctx.strokeStyle = "#1f9d62";
+  ctx.lineWidth = 5;
+  ctx.setLineDash([16, 10]);
+  ctx.strokeRect(40, 40, W - 80, H - 80);
   ctx.setLineDash([]);
 
-  ctx.textAlign = "center";
-  ctx.fillStyle = "#1b5e20";
+  const logoW = 190;
+  const logoH = (logo.height / logo.width) * logoW;
+  ctx.drawImage(logo, (W - logoW) / 2, 75, logoW, logoH);
 
-  ctx.font = "42px Caveat, cursive";
-  ctx.fillText("Her Way · A Taste of Tradition", W / 2, 120);
+  let y = 75 + logoH + 55;
+  ctx.fillStyle = "#3f6355";
+  ctx.font = `34px ${FONT_DISPLAY}`;
+  ctx.fillText("CERTIFICATE OF COMPLETION", W / 2, y);
 
-  ctx.font = "bold 64px Caveat, cursive";
-  ctx.fillText("Kesong Puti Master", W / 2, 210);
+  ctx.fillStyle = "#0f5a3a";
+  ctx.font = `104px ${FONT_SCRIPT}`;
+  y += 105;
+  ctx.fillText("Kesong Puti", W / 2, y);
+  y += 92;
+  ctx.fillText("Master", W / 2, y);
 
-  ctx.font = "30px Nunito, sans-serif";
-  ctx.fillStyle = "#3e2723";
-  ctx.fillText("This certifies that", W / 2, 290);
+  y += 66;
+  ctx.fillStyle = "#12332a";
+  ctx.font = `28px ${FONT_BODY}`;
+  ctx.fillText("This certifies that", W / 2, y);
 
-  ctx.font = "bold 56px Caveat, cursive";
-  ctx.fillStyle = "#1b5e20";
-  ctx.fillText(name, W / 2, 360);
+  y += 76;
+  const shown = name.trim() || "Kesong Puti Fan";
+  ctx.fillStyle = "#f26b3a";
+  fitText(ctx, shown, FONT_SCRIPT, 68, W - 160);
+  ctx.fillText(shown, W / 2, y);
 
-  // underline flourish
-  ctx.strokeStyle = "#f9a825";
+  ctx.strokeStyle = "#f9b233";
   ctx.lineWidth = 4;
   ctx.beginPath();
-  ctx.moveTo(W / 2 - 220, 385);
-  ctx.quadraticCurveTo(W / 2, 405, W / 2 + 220, 385);
+  ctx.moveTo(W / 2 - 230, y + 22);
+  ctx.quadraticCurveTo(W / 2, y + 40, W / 2 + 230, y + 22);
   ctx.stroke();
 
-  ctx.font = "28px Nunito, sans-serif";
-  ctx.fillStyle = "#3e2723";
-  ctx.fillText(
-    "has mastered the traditional art of making kesong puti —",
-    W / 2,
-    450,
-  );
-  ctx.fillText("from carabao milk to banana-leaf parcel.", W / 2, 488);
+  y += 82;
+  ctx.fillStyle = "#12332a";
+  ctx.font = `27px ${FONT_BODY}`;
+  ctx.fillText("made kesong puti the traditional way —", W / 2, y);
+  y += 42;
+  ctx.fillText("from carabao milk to banana-leaf parcel!", W / 2, y);
 
-  ctx.font = "bold 40px Nunito, sans-serif";
-  ctx.fillStyle = "#f57f17";
-  ctx.fillText("★".repeat(stars) + "☆".repeat(3 - stars), W / 2, 555);
+  y += 90;
+  ctx.fillStyle = "#f9b233";
+  ctx.font = `64px ${FONT_DISPLAY}`;
+  ctx.fillText("★".repeat(stars) + "☆".repeat(3 - stars), W / 2, y);
 
-  ctx.font = "26px Nunito, sans-serif";
-  ctx.fillStyle = "#6d4c41";
-  ctx.fillText(`Score: ${totalScore} / ${maxTotal}`, W / 2, 600);
+  y += 50;
+  ctx.fillStyle = "#3f6355";
+  ctx.font = `26px ${FONT_BODY}`;
+  ctx.fillText(`Score: ${totalScore} / ${maxTotal}`, W / 2, y);
 
   const date = new Date().toLocaleDateString("en-PH", {
     year: "numeric",
     month: "long",
     day: "numeric",
   });
-  ctx.font = "22px Nunito, sans-serif";
-  ctx.fillText(`Sta. Cruz, Laguna · ${date}`, W / 2, 650);
-
-  ctx.font = "40px serif";
-  ctx.fillText("🐃", 90, 100);
-  ctx.fillText("🍃", W - 90, 100);
-  ctx.fillText("🧀", 90, H - 70);
-  ctx.fillText("🎀", W - 90, H - 70);
+  ctx.font = `22px ${FONT_BODY}`;
+  ctx.fillText(`Her Way · A Taste of Tradition · Sta. Cruz, Laguna`, W / 2, H - 105);
+  ctx.fillText(date, W / 2, H - 72);
 }
 
 export default function Certificate({ totalScore, maxTotal, stars }) {
   const canvasRef = useRef(null);
-  const [name, setName] = useState("Kesong Puti Fan");
+  const [name, setName] = useState("");
 
   useEffect(() => {
-    if (!canvasRef.current) return;
-    // Wait for the display fonts so the canvas renders them correctly
-    document.fonts.ready.then(() => {
-      if (canvasRef.current) {
-        drawCertificate(canvasRef.current, name || "Kesong Puti Fan", totalScore, maxTotal, stars);
-      }
+    let cancelled = false;
+    drawCertificate(canvasRef.current, name, totalScore, maxTotal, stars).catch(() => {
+      if (!cancelled) console.warn("Could not draw certificate");
     });
+    return () => {
+      cancelled = true;
+    };
   }, [name, totalScore, maxTotal, stars]);
 
-  const handleDownload = () => {
-    const link = document.createElement("a");
-    link.download = "kesong-puti-master-certificate.png";
-    link.href = canvasRef.current.toDataURL("image/png");
-    link.click();
+  // Phones: open the share sheet (Save Image / Photos). Elsewhere: plain download.
+  const handleSave = () => {
+    canvasRef.current.toBlob(async (blob) => {
+      if (!blob) return;
+      const file = new File([blob], "kesong-puti-master-certificate.png", { type: "image/png" });
+
+      if (navigator.canShare?.({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], title: "Kesong Puti Master" });
+          return;
+        } catch (err) {
+          if (err.name === "AbortError") return;
+        }
+      }
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = file.name;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }, "image/png");
   };
 
   return (
     <>
-      <h3 className="stage-title script">🏅 Your certificate</h3>
-      <label style={{ fontWeight: 700 }}>
-        Write your name:{" "}
+      <label className="name-field">
+        Type your name for the certificate
         <input
           className="name-input"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          maxLength={40}
-          aria-label="Name on certificate"
+          maxLength={32}
+          placeholder="Your name"
+          autoComplete="name"
         />
       </label>
       <canvas
         ref={canvasRef}
-        className="cert-preview"
+        className="cert-canvas"
         width={W}
         height={H}
-        aria-label={`Certificate of Kesong Puti Master for ${name}, score ${totalScore} of ${maxTotal}`}
+        role="img"
+        aria-label={`Kesong Puti Master certificate for ${name.trim() || "you"}, score ${totalScore} of ${maxTotal}`}
       />
-      <button className="btn alt" onClick={handleDownload}>
-        ⬇️ Download my certificate
+      <button className="btn alt tap-btn" onClick={handleSave}>
+        ⬇️ Save certificate
       </button>
     </>
   );

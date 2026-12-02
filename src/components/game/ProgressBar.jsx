@@ -12,7 +12,6 @@ export default function ProgressBar({ steps, current, done }) {
               className={`progress-step ${state}`}
               role="listitem"
               aria-current={i === current ? "step" : undefined}
-              title={step.title}
               aria-label={`Step ${i + 1}: ${step.title}${i < done ? " (done)" : ""}`}
             >
               {i < done ? "✓" : STEP_ICONS[i]}

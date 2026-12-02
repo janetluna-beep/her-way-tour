@@ -5,18 +5,17 @@ An interactive, gamified website for the **Her Way Tour Package** to
 
 Visitors learn how **kesong puti** (traditional Filipino carabao-milk cheese)
 is made by playing a five-step mini-game, from milking the carabao to wrapping
-the cheese in banana leaves — then earn stars, take a quiz, and download a
+the cheese in banana leaves — then earn stars, and download a
 "Kesong Puti Master" certificate. No login required.
 
 ## Features
 
 - 🎮 **Kesong Puti Master game** — 5 interactive steps (milk, heat, curdle,
   cut, wrap) with scoring and fun facts
-- 📝 **Quiz** — 5 questions for bonus points
 - 🏅 **Certificate** — personalized, downloadable PNG (canvas-rendered)
 - 🏺 **Tradition timeline** — the story of kesong puti
-- 🎒 **Tour package section** — inclusions and 2-day itinerary
-- ♿ Keyboard-friendly, responsive, single-page static site
+- 🎒 **Tour package section** — inclusions and highlights
+- ♿ Keyboard-friendly, mobile-first, single-page static site
 
 ## Tech
 

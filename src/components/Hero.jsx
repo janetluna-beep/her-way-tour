@@ -1,38 +1,33 @@
+import logo from "../assets/img/logo.png";
+import wrapped from "../assets/img/kesong-wrapped.jpg";
+import plate from "../assets/img/kesong-plate.jpg";
+
 export default function Hero() {
   return (
-    <header className="hero" id="top">
-      <span className="leaf-deco" style={{ top: "10%", left: "6%" }}>
-        🍃
-      </span>
-      <span className="leaf-deco" style={{ top: "18%", right: "8%", animationDelay: "1.2s" }}>
-        🍃
-      </span>
-      <span className="leaf-deco" style={{ bottom: "12%", left: "12%", animationDelay: "2s" }}>
-        🌿
-      </span>
-      <span className="leaf-deco" style={{ bottom: "20%", right: "12%", animationDelay: "0.6s" }}>
-        🌿
-      </span>
-
-      <div className="hero-art" aria-hidden="true">
-        🐃🥛🧀
-      </div>
-      <span className="sticker">Sta. Cruz, Laguna</span>
-      <h1>Her Way</h1>
-      <p className="tagline">Tour Package · A Taste of Tradition</p>
-      <p className="lede">
-        Ever wondered how the Philippines' beloved <strong>kesong puti</strong> is
-        made? Play your way through the cheesemaking process below — then
-        experience it for real at the Kesong Puti Festival with our 2-day
-        heritage tour.
-      </p>
-      <div className="hero-cta">
-        <a className="btn alt" href="#play">
-          🎮 Play: Make Kesong Puti
-        </a>
-        <a className="btn ghost" href="#package">
-          See the tour package
-        </a>
+    <header className="hero" id="top" style={{ "--hero-img": `url(${wrapped})` }}>
+      <div className="hero-inner">
+        <img className="hero-logo" src={logo} alt="Her Way Travel and Tours logo" />
+        <div>
+          <h1 className="brand-title">Her Way</h1>
+          <span className="pill">Tour Package</span>
+        </div>
+        <p className="lede">
+          Experience the vibrant <strong>Kesong Puti Festival</strong>, explore
+          local heritage, discover the art of traditional cheese-making, and
+          enjoy an unforgettable <strong>Kabisera Cultural Night</strong>.
+        </p>
+        <div className="hero-photos">
+          <img className="photo" src={wrapped} alt="Kesong puti wrapped in banana leaves" />
+          <img className="photo" src={plate} alt="Sliced kesong puti and bread on a plate" />
+        </div>
+        <div className="hero-cta">
+          <a className="btn alt" href="#play">
+            🎮 Make kesong puti
+          </a>
+          <a className="btn ghost" href="#package">
+            See the tour package
+          </a>
+        </div>
       </div>
     </header>
   );

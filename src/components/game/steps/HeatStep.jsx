@@ -51,7 +51,7 @@ export default function HeatStep({ onComplete }) {
 
   return (
     <>
-      <div style={{ fontSize: "4rem" }} aria-hidden="true">
+      <div className="step-emoji" aria-hidden="true">
         🍲
       </div>
       <p className="thermo-readout" aria-live="polite">
@@ -66,7 +66,7 @@ export default function HeatStep({ onComplete }) {
           😱 It boiled over! Fresh batch — watch it closely this time.
         </p>
       )}
-      <button className="btn alt" onClick={handleRemove} disabled={!canRemove}>
+      <button className="btn alt tap-btn" onClick={handleRemove} disabled={!canRemove}>
         🔥 Remove from heat!
       </button>
       <p className="kbd-hint">

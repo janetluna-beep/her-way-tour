@@ -51,34 +51,6 @@ export const STEPS = [
   },
 ];
 
-export const QUIZ = [
-  {
-    q: "What milk is traditionally used to make kesong puti?",
-    options: ["Cow's milk", "Carabao (water buffalo) milk", "Goat's milk", "Coconut milk"],
-    answer: 1,
-  },
-  {
-    q: "What should you never do when heating the milk?",
-    options: ["Stir it", "Let it boil", "Use a pot", "Add salt"],
-    answer: 1,
-  },
-  {
-    q: "What makes the milk curdle?",
-    options: ["Sugar", "Vinegar (acid)", "Flour", "Ice"],
-    answer: 1,
-  },
-  {
-    q: "What is kesong puti traditionally wrapped in?",
-    options: ["Plastic wrap", "Banana leaves", "Foil", "Pandan leaves"],
-    answer: 1,
-  },
-  {
-    q: "Where is the Kesong Puti Festival celebrated?",
-    options: ["Sta. Cruz, Laguna", "Vigan, Ilocos Sur", "Cebu City", "Baguio City"],
-    answer: 0,
-  },
-];
-
 export const INCLUDES = [
   "Round-trip private transportation",
   "1-night accommodation",
@@ -90,27 +62,27 @@ export const INCLUDES = [
   "Kabisera Cultural Night",
 ];
 
-export const ITINERARY = [
+export const HIGHLIGHTS = [
   {
-    day: "Day 1 — Arrival & Festival",
-    items: [
-      "Breakfast en route to Sta. Cruz, Laguna",
-      "Kesong Puti Festival — street dances, local fair, and the town's famous white cheese",
-      "Hands-on kesong puti making experience and tasting",
-      "Heritage and cultural tour of the town",
-      "Dinner and check-in at your accommodation",
-    ],
+    emoji: "🎉",
+    title: "Kesong Puti Festival",
+    text: "Experience the vibrant festival in Sta. Cruz, Laguna.",
   },
   {
-    day: "Day 2 — Culture & Farewell",
-    items: [
-      "Breakfast at the accommodation",
-      "Kabisera Cultural Night send-off brunch",
-      "Free time for pasalubong shopping (bring home kesong puti!)",
-      "Lunch, then round-trip private transfer home",
-    ],
+    emoji: "🏛️",
+    title: "Local heritage",
+    text: "Explore local heritage with a tour guide and coordination.",
+  },
+  {
+    emoji: "🧀",
+    title: "Cheese-making",
+    text: "Discover the art of traditional kesong puti making — and taste it.",
+  },
+  {
+    emoji: "🌙",
+    title: "Kabisera Cultural Night",
+    text: "End the trip with an unforgettable cultural night.",
   },
 ];
 
 export const MAX_STEP_SCORE = 200;
-export const MAX_QUIZ_SCORE = QUIZ.length * 40;

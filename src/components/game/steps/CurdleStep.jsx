@@ -47,7 +47,7 @@ export default function CurdleStep({ onComplete }) {
 
   return (
     <>
-      <div style={{ fontSize: "4rem" }} aria-hidden="true">
+      <div className="step-emoji" aria-hidden="true">
         {done ? "🧀" : "🥛"}
       </div>
       <div className="timing-bar" role="img" aria-label="Timing bar">
@@ -57,7 +57,7 @@ export default function CurdleStep({ onComplete }) {
         />
         <div className="timing-marker" style={{ left: `calc(${pos}% - 4px)` }} />
       </div>
-      <button className="btn alt" onClick={handleAdd} disabled={done} autoFocus>
+      <button className="btn alt tap-btn" onClick={handleAdd} disabled={done}>
         🍶 Add Vinegar!
       </button>
       <p className="kbd-hint">

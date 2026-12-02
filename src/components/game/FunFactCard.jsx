@@ -1,18 +1,16 @@
-export default function FunFactCard({ fact, score }) {
+export default function FunFactCard({ fact, score, image }) {
   return (
     <div className="fact-card">
-      <div className="fact-emoji" aria-hidden="true">
-        {fact.emoji}
-      </div>
-      <p className="score-chip" style={{ marginBottom: "0.5rem" }}>
-        +{score} points!
-      </p>
-      <h3 className="script" style={{ fontSize: "1.9rem", margin: "0.25rem 0" }}>
-        {fact.title}
-      </h3>
-      <p className="stage-hint" style={{ margin: "0 auto" }}>
-        {fact.text}
-      </p>
+      {image ? (
+        <img className="step-photo" src={image} alt="" />
+      ) : (
+        <div className="step-emoji" aria-hidden="true">
+          {fact.emoji}
+        </div>
+      )}
+      <p className="score-chip">+{score} points!</p>
+      <h3 className="stage-title">{fact.title}</h3>
+      <p className="stage-hint">{fact.text}</p>
     </div>
   );
 }

@@ -38,7 +38,7 @@ export default function MilkStep({ onComplete }) {
 
   return (
     <>
-      <div style={{ fontSize: "4rem" }} aria-hidden="true">
+      <div className="step-emoji" aria-hidden="true">
         🐃
       </div>
       <div className="pail" role="img" aria-label={`Milk pail ${Math.round(milk)}% full`}>
@@ -47,7 +47,7 @@ export default function MilkStep({ onComplete }) {
       <p style={{ fontWeight: 800, margin: 0 }}>
         {Math.round(milk)}% full · {clicks} squeezes
       </p>
-      <button className="btn alt" onClick={handleMilk} disabled={milk >= 100} autoFocus>
+      <button className="btn alt tap-btn" onClick={handleMilk} disabled={milk >= 100}>
         🥛 Milk!
       </button>
       <p className="kbd-hint">

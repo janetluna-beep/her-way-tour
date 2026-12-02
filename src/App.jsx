@@ -3,7 +3,8 @@ import Hero from "./components/Hero";
 import Game from "./components/game/Game";
 import Tradition from "./components/Tradition";
 import Package from "./components/Package";
-import Contact from "./components/Contact";
+import Contact, { CONTACT } from "./components/Contact";
+import logo from "./assets/img/logo.png";
 
 export default function App() {
   return (
@@ -17,14 +18,16 @@ export default function App() {
         <Contact />
       </main>
       <footer className="footer">
-        <p>
-          <span className="script" style={{ fontSize: "1.4rem" }}>
-            Her Way
-          </span>{" "}
-          · A Taste of Tradition · Sta. Cruz, Laguna 🍃
-        </p>
-        <p>Made with love for carabao milk, banana leaves, and slow travel.</p>
+        <img src={logo} alt="Her Way Travel and Tours" />
+        <p>A Taste of Tradition · Sta. Cruz, Laguna 🍃</p>
       </footer>
+      <div className="actionbar" aria-label="Quick actions">
+        <a className="primary" href={CONTACT.book}>
+          Book Now
+        </a>
+        <a href={CONTACT.phone}>Contact Us</a>
+        <a href={CONTACT.website}>Website</a>
+      </div>
     </>
   );
 }
