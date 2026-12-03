@@ -53,13 +53,14 @@ export const STEPS = [
 
 export const INCLUDES = [
   "Round-trip private transportation",
-  "1-night accommodation",
+  "1-night resort accommodation",
   "5 meals (Day 1: breakfast, lunch & dinner · Day 2: breakfast & lunch)",
-  "2-day domestic travel insurance",
+  "Travel insurance",
   "Tour guide and coordination",
   "Heritage and cultural tours",
   "Kesong puti making experience and tasting",
   "Kabisera Cultural Night",
+  "Use of Available Resort Facilities during stay"
 ];
 
 export const HIGHLIGHTS = [
