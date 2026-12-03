@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="cream">#FFFDF5</color>
+    <color name="paper">#FFFFFF</color>
+    <color name="mint">#D3F2E4</color>
+    <color name="green">#1F9D62</color>
+    <color name="green_dark">#0F5A3A</color>
+    <color name="forest">#0B3D2A</color>
+    <color name="ink">#12332A</color>
+    <color name="ink_soft">#3F6355</color>
+</resources>

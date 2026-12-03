@@ -37,6 +37,16 @@ npm run build   # outputs to dist/
 npm run preview # preview the production build
 ```
 
+## Native Android app
+
+The native Android Studio project is in `android/`. It is implemented in Java
+with XML layouts and includes the Kesong Puti Master game, tradition notes,
+tour package details, and booking contact action.
+
+Open the `android/` directory in Android Studio, allow Gradle sync to finish,
+then run the `app` configuration on an emulator or connected Android device.
+The project uses Android Gradle Plugin 8.13.2, Java 17, and Android SDK 35.
+
 ## Deploy
 
 Any static host works (GitHub Pages, Netlify, Vercel). For GitHub Pages,
